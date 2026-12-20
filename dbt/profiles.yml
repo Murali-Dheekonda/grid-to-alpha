@@ -1,0 +1,8 @@
+grid_to_alpha:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/warehouse/grid_to_alpha.duckdb"
+      schema: main
+      threads: 4

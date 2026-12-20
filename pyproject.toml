@@ -1,0 +1,35 @@
+[project]
+name = "grid-to-alpha"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Murali Dheekonda", email = "Mural.dheekonda.2002@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "curl-cffi>=0.17.1",
+    "dbt-duckdb>=1.12.0",
+    "duckdb>=2.0.1",
+    "edgartools>=6.7.0",
+    "fastapi>=0.168.3",
+    "fastmcp>=4.2.10",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pandera>=0.37.1",
+    "pyarrow>=26.0.1",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "python-eia>=0.3.2",
+    "scikit-learn>=1.10.0",
+    "statsmodels>=0.15.0",
+    "uvicorn>=0.58.0",
+    "yfinance>=1.9.0",
+]
+
+[project.scripts]
+grid-to-alpha = "grid_to_alpha:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

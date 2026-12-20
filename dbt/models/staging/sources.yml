@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    tables:
+      - name: raw_equities_daily
+      - name: raw_sec_cashflow_long
+      - name: raw_sec_risk_text
+      - name: raw_grid_hourly
+      - name: dq_audit_log

@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: dim_entity
+    columns:
+      - name: ticker
+        data_tests:
+          - not_null
+          - unique
+      - name: asset_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['semi_etf', 'ai_etf', 'benchmark', 'chipmaker', 'hyperscaler']
+
+  - name: dim_calendar
+    columns:
+      - name: date_day
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fct_equity_daily
+    columns:
+      - name: trade_date
+        data_tests:
+          - not_null
+      - name: ticker
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_entity')
+                field: ticker
+      - name: close_price
+        data_tests:
+          - not_null
+
+  - name: fct_sec_cashflow_vintages
+    columns:
+      - name: ticker
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_entity')
+                field: ticker
+      - name: accession_no
+        data_tests:
+          - not_null
+      - name: filing_date
+        data_tests:
+          - not_null
+      - name: period_basis
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['FY', 'TTM', 'Q1', 'Q2', 'Q3', 'Q4', 'YTD']
+
+  - name: fct_grid_daily
+    columns:
+      - name: grid_date
+        data_tests:
+          - not_null
+      - name: respondent
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['MIDA', 'CISO', 'CAR', 'NYIS']
+      - name: total_mwh
+        data_tests:
+          - not_null
+
+  - name: mart_ai_infra_overview
+    columns:
+      - name: trade_date
+        data_tests:
+          - not_null
+      - name: ticker
+        data_tests:
+          - not_null
