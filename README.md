@@ -25,7 +25,4 @@ uv run python -m pytest -v
 uv run uvicorn src.api.main:app --port 8000 --reload
 cd web && npm run dev
 
-3. Commit to `main`, then run `git pull` locally in `C:\Users\Mural\grid-to-alpha` to sync.
-uv run python -m pytest -v
-uv run uvicorn src.api.main:app --port 8000 --reload
-cd web && npm run dev
+
