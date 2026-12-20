@@ -17,7 +17,7 @@ dbt/ — dbt-duckdb staging, fact, and mart models.
 
 web/ — Next.js App Router frontend (Tailwind CSS and Recharts).
 
-tests/test_api.py — pytest API contract and health checks.
+tests/test_api.py — pytest API contract and health checks..
 
 Local Setup & Verification.
 Local artifacts (.env, web/.env.local, and data/warehouse/*.duckdb) stay out of Git; configure local credentials and warehouse paths before starting the services.
